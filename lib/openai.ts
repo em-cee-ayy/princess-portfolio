@@ -1,3 +1,11 @@
+// Only fixed categories may reach deployment logs. Provider messages can contain private data.
+const failureCategories = new Set([
+  "insufficient_quota", "credit_balance_exhausted", "rate_limit_exceeded", "rate_limit_error",
+  "organization_spend_limit_exceeded", "project_spend_limit_exceeded",
+  "api_key_spend_limit_exceeded", "organization_usage_limit_exceeded",
+  "model_not_found", "invalid_api_key", "insufficient_permissions",
+]);
+
 // Server-side only. This module is used exclusively by the AIM route.
 type Message = { role: "user" | "assistant"; content: string };
 type OutputItem = {
@@ -28,8 +36,10 @@ export async function askOpenAI(instructions: string, input: Message[]): Promise
   });
 
   if (!response.ok) {
-    // Log only the status. Request headers, provider errors and chat text stay private.
-    console.warn("AIM OpenAI request failed", response.status);
+    const failure = await response.json().catch(() => null);
+    const category = [failure?.error?.code, failure?.error?.type]
+      .find(value => failureCategories.has(value)) ?? "unknown";
+    console.warn("AIM OpenAI request failed", response.status, category);
     return "";
   }
   const data: { status: string; output: OutputItem[] } = await response.json();

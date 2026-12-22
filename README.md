@@ -45,7 +45,7 @@ open [http://localhost:3000](http://localhost:3000) - the desktop boots with the
 | --- | --- | --- |
 | `OPENAI_API_KEY` | for AI-powered AIM chat | The built-in portfolio guide handles missing keys and provider errors. |
 | `ANTHROPIC_API_KEY` | for Brain Lab | Required for both Brain Lab tools. |
-| `UPSTASH_REDIS_REST_URL` | in production | rate limiting for all AI routes (10/min + 40/day per IP, 500/day sitewide). skipped with a console warning when missing - local dev needs zero setup |
+| `UPSTASH_REDIS_REST_URL` | in production | rate limiting for all AI routes (10/min + 40/day per IP, 500/day sitewide). AIM falls back to per-instance limits on Vercel during Redis outages. These reset on cold starts and cannot enforce the sitewide cap. |
 | `UPSTASH_REDIS_REST_TOKEN` | in production | pairs with the URL above - both from the REST API section of a free [Upstash](https://console.upstash.com/) Redis DB |
 
 ## File Map

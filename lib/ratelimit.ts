@@ -9,9 +9,9 @@ import { NextResponse } from "next/server";
  *   2. per-IP daily:  40 requests/day per route
  *   3. global budget: 500 AI requests/day across the whole site
  *
- * Without the Upstash env vars (local dev) the guard is a no-op so
- * `npm run dev` needs zero new setup. On Redis errors we fail OPEN —
- * a rate-limiter blip should never take down Brain Lab or AIM. Configure usage alerts for both providers.
+ * AIM uses bounded, per-instance counters during a Redis outage. They reset
+ * on cold starts and cannot enforce a sitewide budget. Brain Lab keeps its
+ * previous behavior. Local development needs no Redis setup.
  */
 
 const GLOBAL_DAILY_BUDGET = 500;
@@ -65,9 +65,34 @@ function ipOf(req: Request): string {
   return fwd?.split(",")[0]?.trim() || "unknown";
 }
 
+// At most GLOBAL_DAILY_BUDGET timestamps and distinct keys per warm instance.
+// Only used for AIM when distributed limits are unavailable.
+const recent = new Map<string, number[]>();
+let localDay = -1;
+let localRequests = 0;
+function aimFallback(ip: string): GuardResult {
+  const now = Date.now();
+  const day = Math.floor(now / 86_400_000);
+  if (day !== localDay) {
+    recent.clear();
+    localDay = day;
+    localRequests = 0;
+  }
+  if (localRequests >= GLOBAL_DAILY_BUDGET) return { blocked: true, reason: "budget" };
+  const times = recent.get(ip) ?? [];
+  if (times.length >= 40 || (times.length >= 10 && now - times[times.length - 10] < 60_000)) {
+    return { blocked: true, reason: "rate_limit" };
+  }
+  times.push(now);
+  recent.set(ip, times);
+  localRequests++;
+  return { blocked: false };
+}
+
 /** Run all three checks for a route. */
 export async function checkLimits(req: Request, route: string): Promise<GuardResult> {
   if (!redis) {
+    if (route === "aim-chat" && process.env.VERCEL) return aimFallback(ipOf(req));
     warnOnce();
     return { blocked: false };
   }
@@ -80,8 +105,12 @@ export async function checkLimits(req: Request, route: string): Promise<GuardRes
     if (!day.success) return { blocked: true, reason: "rate_limit" };
     if (await overGlobalBudget()) return { blocked: true, reason: "budget" };
     return { blocked: false };
-  } catch (err) {
-    console.error("[ratelimit] check failed, allowing request:", err);
+  } catch {
+    if (route === "aim-chat") {
+      console.warn("[ratelimit] Upstash unavailable, using AIM instance limits");
+      return aimFallback(ipOf(req));
+    }
+    console.warn("[ratelimit] Upstash unavailable for Brain Lab");
     return { blocked: false };
   }
 }

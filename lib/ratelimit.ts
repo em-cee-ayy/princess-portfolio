@@ -3,17 +3,15 @@ import { Redis } from "@upstash/redis";
 import { NextResponse } from "next/server";
 
 /**
- * One shared abuse guard for every Claude route, mirroring how lib/claude.ts
- * centralizes the client. Three checks, in order:
+ * One shared abuse guard for AIM and Brain Lab. Three checks, in order:
  *
  *   1. per-IP burst:  10 requests/minute per route
  *   2. per-IP daily:  40 requests/day per route
- *   3. global budget: 500 Claude calls/day across the whole site
+ *   3. global budget: 500 AI requests/day across the whole site
  *
  * Without the Upstash env vars (local dev) the guard is a no-op so
  * `npm run dev` needs zero new setup. On Redis errors we fail OPEN —
- * a rate-limiter blip should never take down Brain Lab or AIM; the
- * Anthropic console spend limit is the hard backstop.
+ * a rate-limiter blip should never take down Brain Lab or AIM. Configure usage alerts for both providers.
  */
 
 const GLOBAL_DAILY_BUDGET = 500;

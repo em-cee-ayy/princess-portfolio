@@ -86,7 +86,7 @@ export default function AIMChat({ onOpenApp }: Props) {
       const data = await r.json();
       if (!r.ok || typeof data.text !== "string" || !data.text.trim()) throw new Error();
       answer = data.text;
-      setMode(data.mode === "guide" ? "built-in guide" : "Claude");
+      setMode(data.mode === "openai" ? "OpenAI" : "built-in guide");
     } catch {
       answer = guideReply(text);
       setMode("built-in guide");

@@ -150,13 +150,13 @@ function InfoPanel({
 
       <div className="text-[13px] font-bold mb-1">under the hood</div>
       <p className="text-[12px] mb-2">
-        Claude answers questions about my work when connected. In the offline preview
-        or when Claude is unavailable, a built-in guide covers common questions and opens projects.
+        OpenAI answers questions about my work when connected. In the offline preview
+        or when OpenAI is unavailable, a built-in guide covers common questions and opens projects.
       </p>
 
       <ul className="text-[12px] space-y-1.5 list-disc pl-5">
         <li>
-          <strong>Model:</strong> Anthropic Claude (<code>claude-sonnet-4-6</code>),
+          <strong>Model:</strong> OpenAI (<code>gpt-5.4-mini</code>),
           called from a Next.js route handler at{" "}
           <code>/api/aim-chat</code>.
         </li>

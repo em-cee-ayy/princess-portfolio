@@ -12,7 +12,7 @@ Also it looks like Windows XP, because the early internet raised me, and I miss 
 - **governance.msc** 🛡️ - The AI governance side of my work: SOCi Sage (an internal RAG assistant governed from day one), the company-wide AI enablement program, and an applied healthtech governance framework - risk tables and all. yes, the `.msc` extension is a management-console joke. No, I will not apologize
 - **System Map** 🗺️ - A window that maps how everything here connects
 - **SOCi Highlights** 🚀 - AI adoption, daily troubleshooting and account reviews
-- **AIM (chat with me)** 🏃 - A real AOL-style buddy list. Double-click me to open an IM with mariahtheoptimist (it's Claude under the hood, it knows my resume and projects, and it can deep-link you to any window on the desktop). Sign-on chime included, obviously
+- **AIM (chat with me)** 🏃 - A real AOL-style buddy list. Double-click me to open an IM with mariahtheoptimist (it uses the OpenAI Responses API, it knows my resume and projects, and it can deep-link you to any window on the desktop). Sign-on chime included, obviously
 - **Brain Lab** 🧠 - 2 live Claude tools you can actually use:
   - 🪞 cognitive load scorer - paste anything and get a brain rot vs. brain growth score
   - 🧭 brain state check-in - 90 seconds of sliders → Claude routes you to 1 of 6 cognitive states (the same classifier that powers BrainMode)
@@ -29,9 +29,9 @@ Plus the little things that make it feel like a real desktop: draggable + maximi
 # 1. install
 npm install
 
-# 2. add your Anthropic key (powers Brain Lab + AIM chat)
+# 2. configure the server keys for the tools you want to use
 cp .env.local.example .env.local
-# paste your key from https://console.anthropic.com/
+# set OPENAI_API_KEY for AIM and ANTHROPIC_API_KEY for Brain Lab in .env.local
 
 # 3. run
 npm run dev
@@ -43,8 +43,9 @@ open [http://localhost:3000](http://localhost:3000) - the desktop boots with the
 
 | key | required? | notes |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY` | for Brain Lab + AIM chat | both fall back to a friendly error if it's missing - everything else works without it |
-| `UPSTASH_REDIS_REST_URL` | in production | rate limiting for the Claude routes (10/min + 40/day per IP, 500/day sitewide). skipped with a console warning when missing - local dev needs zero setup |
+| `OPENAI_API_KEY` | for AI-powered AIM chat | The built-in portfolio guide handles missing keys and provider errors. |
+| `ANTHROPIC_API_KEY` | for Brain Lab | Required for both Brain Lab tools. |
+| `UPSTASH_REDIS_REST_URL` | in production | rate limiting for all AI routes (10/min + 40/day per IP, 500/day sitewide). skipped with a console warning when missing - local dev needs zero setup |
 | `UPSTASH_REDIS_REST_TOKEN` | in production | pairs with the URL above - both from the REST API section of a free [Upstash](https://console.upstash.com/) Redis DB |
 
 ## File Map
@@ -56,7 +57,7 @@ open [http://localhost:3000](http://localhost:3000) - the desktop boots with the
 │   ├── page.tsx                  # mounts <Desktop />
 │   ├── globals.css               # all the XP chrome + design tokens
 │   └── api/
-│       ├── aim-chat/route.ts         # Claude → AIM-style Q&A about me
+│       ├── aim-chat/route.ts         # OpenAI → AIM-style Q&A about me
 │       ├── classify-state/route.ts   # Claude → the 6-state BrainMode classifier
 │       └── cognitive-load/route.ts   # Claude → ABRC brain rot / growth scorer
 ├── components/
@@ -83,7 +84,8 @@ open [http://localhost:3000](http://localhost:3000) - the desktop boots with the
 │       ├── Contact.tsx
 │       └── Resume.tsx
 ├── lib/
-│   ├── claude.ts                 # shared Anthropic client + strict-JSON helper (one client, three routes)
+│   ├── claude.ts                 # Anthropic client for Brain Lab
+│   ├── openai.ts                 # OpenAI Responses API for AIM
 │   ├── ratelimit.ts              # Upstash rate limits + global daily budget guarding all 3 routes
 │   ├── caseStudies.ts            # ← the 4 case studies live here (pure data)
 │   ├── soci.ts                   # ← SOCi highlights
@@ -99,7 +101,7 @@ open [http://localhost:3000](http://localhost:3000) - the desktop boots with the
 ├── package.json
 ├── tsconfig.json
 ├── postcss.config.js
-└── .env.local.example            # copy to .env.local, then add your ANTHROPIC_API_KEY
+└── .env.local.example            # copy to .env.local, then configure the keys above
 ```
 
 ## Customizing (mostly notes to future me)
@@ -133,16 +135,16 @@ npm i -g vercel   # once
 vercel            # from this directory
 ```
 
-set `ANTHROPIC_API_KEY` in Vercel → Project → Settings → Environment Variables.
+Set `OPENAI_API_KEY` for AIM and `ANTHROPIC_API_KEY` for Brain Lab in your Vercel project’s Environment Variables. Use server-side secrets. Deploy after saving. In AIM, ask for the résumé and check for the OpenAI label and Resume button. If you see “built-in guide”, check the OpenAI key, project access and billing.
 
 ## Tech Stack
 
-Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · Framer Motion · Anthropic SDK
+Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · Framer Motion · OpenAI Responses API · Anthropic SDK
 
 ## Why It's Built Like This
 
 Honestly? Because a PDF portfolio can't prove anything about how you think, but this can:
 
 1. **retro shell, serious content.** the XP desktop is nostalgia doing real work - delight lowers guardedness, and people explore more when they're having fun. the windows themselves hold full case studies with the same rigor as any strategy doc. memorable container, no compromise on substance.
-2. **the structure is the argument.** the System Map window, the loop strip on every project, the shared `lib/claude.ts` behind all 3 API routes - the site doesn't just say i think in systems, it's assembled like one. if you view source, that's on purpose. hi. 👋
+2. **the structure is the argument.** the System Map window, the loop strip on every project, the shared `lib/ratelimit.ts` behind all 3 API routes - the site doesn't just say i think in systems, it's assembled like one. if you view source, that's on purpose. hi. 👋
 3. **AI as a working demo, not a sticker.** Brain Lab runs Claude in production, the AIM chat is a live agent with my actual context, and the governance window shows the guardrails i'd put around all of it. building AI products and governing them responsibly are the same skill - this repo tries to be evidence of both.

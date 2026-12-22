@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { guideReply } from "@/lib/portfolioGuide";
 import { FULL_CONTEXT, APP_INDEX } from "@/lib/aimContext";
-import { askClaudeText, requireKey } from "@/lib/claude";
+import { askOpenAI } from "@/lib/openai";
 import { guardRoute } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
@@ -15,7 +15,7 @@ VOICE
 - Never invent facts. If you don't know something, say so and offer to point them to Contact.
 
 NAVIGATION
-When a visitor wants to go to a section of the site, end your reply with a token like [open:work] on its own line (no other text on that line). Supported tokens are listed in the APP_INDEX. The UI will render that as a clickable button.
+When a visitor wants to go to a section of the site, end your reply with a token like [open:work] on its own line (no other text on that line). Supported tokens are listed in the APP_INDEX. Use [open:resume] for the résumé or PDF and [open:growth] for the store demo. Use plain text for links, never Markdown. The UI will render that as a clickable button.
 
 ABOUT MARIAH (single source of truth - never contradict this):
 ${FULL_CONTEXT}
@@ -102,14 +102,11 @@ export async function POST(req: Request) {
     if (last.role !== "user") {
       return NextResponse.json({ error: "user message required" }, { status: 400 });
     }
-    if (!requireKey()) {
-      try {
-        const text = await askClaudeText({ system: SYSTEM, messages: history });
-        if (text.trim()) return NextResponse.json({ text, mode: "claude" });
-      } catch {
-        // Never expose provider errors or request contents to visitors.
-        console.warn("AIM provider unavailable, serving portfolio guide.");
-      }
+    try {
+      const text = await askOpenAI(SYSTEM, history);
+      if (text) return NextResponse.json({ text, mode: "openai" });
+    } catch {
+      console.warn("AIM provider unavailable, serving portfolio guide.");
     }
     return NextResponse.json({ text: guideReply(last.content), mode: "guide" });
   } catch {

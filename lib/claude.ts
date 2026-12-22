@@ -1,13 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 
-/**
- * One shared Claude client + response-handling system for every API route.
- * The three routes used to re-declare the client, the text-block flattening,
- * the code-fence stripping, and the error envelope. Naming it once makes the
- * repetition a decision instead of copy-paste.
- */
-
+/** Shared Anthropic client and JSON handling for the two Brain Lab tools. */
 const MODEL = "claude-sonnet-4-6";
 
 const client = () => new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY! });
@@ -54,19 +48,4 @@ export async function askClaudeJSON<T>(opts: {
   } catch {
     return { error: "Claude returned non-JSON", raw };
   }
-}
-
-/** Call Claude for a free-form text reply over a conversation. */
-export async function askClaudeText(opts: {
-  system: string;
-  messages: { role: "user" | "assistant"; content: string }[];
-  maxTokens?: number;
-}): Promise<string> {
-  const resp = await client().messages.create({
-    model: MODEL,
-    max_tokens: opts.maxTokens ?? 700,
-    system: opts.system,
-    messages: opts.messages,
-  });
-  return textOf(resp);
 }

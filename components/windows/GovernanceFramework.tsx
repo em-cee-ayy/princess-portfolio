@@ -1,5 +1,7 @@
 "use client";
 
+import resume from "@/lib/resume.json";
+
 /**
  * AI Governance Framework - the publishable artifact behind case study #3
  * (companion to the Phantom PRD, governance layer). Professional register:
@@ -194,7 +196,7 @@ export default function GovernanceFramework({
           An applied AI governance framework - by Mariah Anderson
         </div>
         <p className="mt-3 text-[12px]">
-          The publishable artifact behind portfolio case study #3. Written as the
+          The publishable artifact behind The Phantom PRD. Written as the
           deliverable an AI Governance PM would hand a healthtech engineering org
           on day 30. Sentence case throughout - this is a professional artifact,
           same register as the Phantom PRD.
@@ -362,11 +364,9 @@ export default function GovernanceFramework({
         </p>
 
         <div className="mt-5 pt-3 border-t border-[#ccc] text-[11px] text-[#555]">
-          Mariah Anderson · Sr. Product Engineer &amp; AI Enablement Lead, SOCi ·
-          ISO 42001 · NIST AI RMF · Google Cybersecurity + AI (Coursera, completing
-          2026)
+          Mariah Anderson · Independent AI governance project
           <br />
-          Full portfolio: mariah-ca-portfolio.vercel.app
+          <a className="xp-link" href={resume.portfolio} target="_blank" rel="noreferrer">Explore my full portfolio ↗</a>
         </div>
       </div>
     </div>

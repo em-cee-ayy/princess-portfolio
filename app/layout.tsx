@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Mariah.exe - Portfolio",
   description:
-    "Mariah Anderson - Sr. Product Engineer building toward AI Technical Product Leadership. I build products that treat cognitive state as a first-class input.",
+    "Mariah Anderson, Senior Technical Account Manager at OpenLoop Health and former product engineer. Explore client onboarding, checkout, product experiments, AI adoption and UX design.",
 };
 
 export default function RootLayout({

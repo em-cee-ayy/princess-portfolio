@@ -31,7 +31,7 @@ export const caseStudies: CaseStudy[] = [
     id: "brainmode",
     role: "Product Engineer",
     emoji: "🛠️",
-    title: "BrainMode - a cognitive state router (not a task manager)",
+    title: "BrainMode · What if your to-do list knew how you felt?",
     // videos: [
     // {
     //   src: "/case-studies/brainmode/demo.mp4",
@@ -57,7 +57,7 @@ export const caseStudies: CaseStudy[] = [
     // },
     // ],
     pitch:
-      "The interface layer of my core thesis: your brain is a variable, so your tools should be too. A full-stack productivity app that asks how your brain is doing first - 8 screens, 3 viewports, 6 cognitive states - then reshapes one adaptive design system around the state you're actually in, instead of routing you to tasks you're not equipped to handle right now.",
+      "Some days I can tackle a hard problem. Other days I need one easy win. I designed eight screens around six cognitive states so the same app can suggest a different starting point each day.",
     problem:
       "Every task manager assumes the human is a constant. They aren't. A burned-out engineer at 4pm and a wired one at 9am have different cognitive capacities - but the same Notion view. One static layout forces the user to translate between their state and the tool's assumptions, and that translation cost is attention residue that compounds.",
     insight:
@@ -92,13 +92,13 @@ export const caseStudies: CaseStudy[] = [
       "Companion ABRC content: 'i built an app where the UI changes based on your cognitive state'",
       "Ships as v1 with 3 brain states; full 6-state library lands post-launch",
     ],
-    status: "MVP complete (mid-July) · full app in progress",
+    status: "MVP complete · full app in progress",
   },
   {
     id: "happytrails",
     role: "AI Engineer",
     emoji: "🤖",
-    title: "Happy Trails AI - trail recommendations for your nervous system",
+    title: "Happy Trails AI · Which hike fits your headspace?",
     mockupUrl: "https://happy-trails-portfolio-app.vercel.app/",
     // videos: [
     // {
@@ -125,7 +125,7 @@ export const caseStudies: CaseStudy[] = [
     // },
     // ],
     pitch:
-      "The environment layer of the same sense → classify → adapt → learn loop, pointed outdoors: match trails to your nervous system, not just your legs. Built on Attention Restoration Theory (Kaplan & Kaplan), a RAG pipeline (Claude · Pinecone · ART embeddings), and a scoring system I derived from the research - because 'difficulty: moderate' tells you nothing about what a trail does to your attention.",
+      "A “moderate” trail rating tells me how hard my legs will work. It tells me very little about how much attention the trail demands. I used research on attention restoration to match hikes to how someone feels.",
     problem:
       "AllTrails ranks trails by stars and difficulty. None of that tells you whether this trail will restore your attention, regulate your nervous system, or unblock creative thought.",
     insight:
@@ -161,13 +161,13 @@ export const caseStudies: CaseStudy[] = [
       "Substack companion: 'the neuroscience of why the wrong hike makes you worse'",
       "v1 ships without ambient video - added in v2 once Weavy iteration budget is set",
     ],
-    status: "MVP complete (mid-July) · full app in progress",
+    status: "MVP complete · full app in progress",
   },
   {
     id: "abrc",
     role: "Design Engineer",
     emoji: "🎨",
-    title: "ABRC - Anti Brain Rot Club, a live neuro-informed design case study",
+    title: "Anti Brain Rot Club · Designing for attention",
     // videos: [
     // {
     //   src: "/case-studies/brainmode/demo.mp4",
@@ -193,7 +193,7 @@ export const caseStudies: CaseStudy[] = [
     // },
     // ],
     pitch:
-      "ABRC is a live neuro-informed design case study - a personal brand website where every design decision is explicitly grounded in cognitive science and published with citations. It's not just a portfolio piece. It's proof that evidence-based design creates experiences that feel different because they're built differently.",
+      "I wanted to see how cognitive science would change the way I designed my own site. I paired each design decision with the research behind it so visitors can judge the choices for themselves.",
     problem:
       "Most design systems document what was built. Almost none document why every pixel serves the human brain - and most personal brand sites are visual moodboards with no underlying thesis.",
     insight:
@@ -228,14 +228,14 @@ export const caseStudies: CaseStudy[] = [
       "Cognitive load scorer absorbs PsychSignal - paste content → see brain rot vs. brain growth score",
       "Living product: v1 ships with landing + hub + design doc; Brain Lab features add continuously",
     ],
-    status: "scoped · target Sept–mid Oct",
+    status: "scoped",
     liveUrl: "https://good-biscuits-571024.framer.app/",
   },
   {
     id: "phantomprd",
     role: "AI Product Manager",
     emoji: "📋",
-    title: "The Phantom PRD - an unsolicited AI PM strategy for Character.AI",
+    title: "The Phantom PRD · Rethinking Character.AI",
     // videos: [
     // {
     //   src: "/case-studies/brainmode/demo.mp4",
@@ -261,7 +261,7 @@ export const caseStudies: CaseStudy[] = [
     // },
     // ],
     pitch:
-      "This is the governance layer of a larger thesis: I build products that treat cognitive state as a first-class input - and this document is about what builders owe users once they do it at scale. The Phantom PRD analyzes Character.AI through the lens of behavioral psychology, identifies 3 critical gaps in how it serves - and sometimes undermines - human cognition, and reimagines the product with a neuroscience-informed lens, including a speculative product vision film.",
+      "What does a product owe someone who comes to it for company? In this independent proposal, I explore three risks in conversational AI and how product teams could design for them.",
     problem:
       "Character.AI is one of the most psychologically rich AI products on the market, and one of the most ethically loaded. Parasocial relationship design, dark-pattern engagement loops, and identity-loss risk aren't bugs - they're product strategy questions nobody is publicly answering.",
     insight:
@@ -295,6 +295,6 @@ export const caseStudies: CaseStudy[] = [
       "Substack series: 'i wrote an unsolicited PM strategy for Character.AI'",
       "Companion content for LinkedIn - designed to land in front of AI PM hiring managers",
     ],
-    status: "planned · target Oct–mid Nov",
+    status: "planned",
   },
 ];

@@ -56,25 +56,27 @@ export default function Window({
     }
     function handleUp() {
       if (dragRef.current) {
-        document.body.style.cursor = "";
+        document.body.classList.remove("xp-dragging");
         document.body.style.userSelect = "";
       }
       dragRef.current = null;
     }
     window.addEventListener("mousemove", handleMove);
     window.addEventListener("mouseup", handleUp);
+    window.addEventListener("blur", handleUp);
     return () => {
       window.removeEventListener("mousemove", handleMove);
       window.removeEventListener("mouseup", handleUp);
+      window.removeEventListener("blur", handleUp);
     };
   }, []);
 
   function startDrag(e: React.MouseEvent) {
-    if (maximized || isMobile) return;
+    if (maximized || isMobile || e.button !== 0 || (e.target as Element).closest("button")) return;
     onFocus();
     // Keep the "grabbing" hand for the whole drag, even when the pointer
     // strays off the 22px titlebar onto the window body or desktop.
-    document.body.style.cursor = "grabbing";
+    document.body.classList.add("xp-dragging");
     document.body.style.userSelect = "none";
     dragRef.current = {
       startX: e.clientX,

@@ -56,7 +56,7 @@ export default function StartMenu({ open, onClose, onOpenApp }: StartMenuProps) 
         >
           mariah
           <div style={{ fontSize: 10, fontStyle: "normal", opacity: 0.85 }}>
-            sr. product engineer · soci · abrc
+            sr. technical account manager
           </div>
         </div>
         <div className="p-1.5">

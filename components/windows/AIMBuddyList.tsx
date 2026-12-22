@@ -150,9 +150,8 @@ function InfoPanel({
 
       <div className="text-[13px] font-bold mb-1">under the hood</div>
       <p className="text-[12px] mb-2">
-        The IM window isn&apos;t canned replies - it&apos;s a live Claude agent
-        that actually knows my resume and projects. Here&apos;s how it&apos;s
-        built:
+        Claude answers questions about my work when connected. In the offline preview
+        or when Claude is unavailable, a built-in guide covers common questions and opens projects.
       </p>
 
       <ul className="text-[12px] space-y-1.5 list-disc pl-5">
@@ -162,7 +161,7 @@ function InfoPanel({
           <code>/api/aim-chat</code>.
         </li>
         <li>
-          <strong>Context, not vector RAG:</strong> my whole resume + all four
+          <strong>Context, not vector RAG:</strong> my resume, store demo, four
           case studies + SOCi highlights fit in the prompt, so they&apos;re
           injected straight into the system prompt from one source of truth
           (<code>lib/aimContext.ts</code>) - no embeddings needed at this size.

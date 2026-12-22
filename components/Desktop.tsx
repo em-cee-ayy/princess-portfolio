@@ -136,7 +136,7 @@ export default function Desktop() {
     }
     function up() {
       if (iconDrag.current) {
-        document.body.style.cursor = "";
+        document.body.classList.remove("xp-dragging");
         document.body.style.userSelect = "";
       }
       iconDrag.current = null;
@@ -144,9 +144,11 @@ export default function Desktop() {
     }
     window.addEventListener("mousemove", move);
     window.addEventListener("mouseup", up);
+    window.addEventListener("blur", up);
     return () => {
       window.removeEventListener("mousemove", move);
       window.removeEventListener("mouseup", up);
+      window.removeEventListener("blur", up);
     };
   }, []);
 
@@ -170,9 +172,10 @@ export default function Desktop() {
   }, []);
 
   function startIconDrag(id: string, e: React.MouseEvent) {
+    if (e.button !== 0) return;
     const cur = iconPos[id] || { x: e.clientX, y: e.clientY };
     // Persist the "grabbing" hand across the whole drag, not just over the icon.
-    document.body.style.cursor = "grabbing";
+    document.body.classList.add("xp-dragging");
     document.body.style.userSelect = "none";
     iconDrag.current = {
       id,
@@ -359,11 +362,12 @@ function renderApp(
 ) {
   switch (id) {
     case "welcome":
-      return <Welcome onOpenWork={() => open("work")} />;
+      return <Welcome onOpenWork={() => openProject("growth")} />;
     case "work":
       return (
         <WorkExplorer
           focusId={workFocus}
+          onSelect={openProject}
           onOpenApp={(id) => open(id as AppId)}
         />
       );
@@ -384,7 +388,7 @@ function renderApp(
     case "aim-buddy":
       return <AIMBuddyList onOpenChat={() => open("aim-chat")} />;
     case "aim-chat":
-      return <AIMChat onOpenApp={(appId) => open(appId as AppId)} />;
+      return <AIMChat onOpenApp={(appId) => ["growth", "brainmode", "happytrails", "abrc", "phantomprd"].includes(appId) ? openProject(appId) : open(appId as AppId)} />;
     case "whatsnew":
       return <WhatsNew />;
     case "happytrails":

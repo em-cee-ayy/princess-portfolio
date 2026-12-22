@@ -32,7 +32,7 @@ export default function FriendlyTip({ open, onOk, onCancel }: Props) {
     }
     function handleUp() {
       if (dragRef.current) {
-        document.body.style.cursor = "";
+        document.body.classList.remove("xp-dragging");
         document.body.style.userSelect = "";
         setDragging(false);
       }
@@ -40,17 +40,20 @@ export default function FriendlyTip({ open, onOk, onCancel }: Props) {
     }
     window.addEventListener("mousemove", handleMove);
     window.addEventListener("mouseup", handleUp);
+    window.addEventListener("blur", handleUp);
     return () => {
       window.removeEventListener("mousemove", handleMove);
       window.removeEventListener("mouseup", handleUp);
+      window.removeEventListener("blur", handleUp);
     };
   }, []);
 
   function startDrag(e: React.MouseEvent) {
+    if (e.button !== 0) return;
     const rect = boxRef.current?.getBoundingClientRect();
     const origX = pos?.x ?? rect?.left ?? 0;
     const origY = pos?.y ?? rect?.top ?? 0;
-    document.body.style.cursor = "grabbing";
+    document.body.classList.add("xp-dragging");
     document.body.style.userSelect = "none";
     setDragging(true);
     dragRef.current = { startX: e.clientX, startY: e.clientY, origX, origY };

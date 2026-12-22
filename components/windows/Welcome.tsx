@@ -14,56 +14,30 @@ export default function Welcome({ onOpenWork }: Props) {
           className="xp-link"
         >
           Mariah
-        </a>{" "}
-        - welcome to my 100% vibe-coded portfolio!
+        </a>. welcome to my little corner of the internet!
       </p>
       <p className="mt-3">
-        this project is a celebration of the early days of personal computing
-        that made me fall in love with the internet: unpretentious
-        self-expression, delightfully simple interactions, and joyful moments of
-        discovery + play.
+        <strong>i love figuring out why someone got stuck.</strong>{" "}
+        sometimes the fix is a line of code. sometimes it’s one sentence next to a button.
       </p>
       <p className="mt-3">
-        an intentional blend of retro interfaces, contemporary metaphors, and AI
-        tools brought this experience to life. but the through-line is the
-        thesis behind every project here:{" "}
-        <strong>
-          i build products that treat cognitive state as a first-class input.
-        </strong>{" "}
-        every one runs the same loop - sense the user&apos;s state, classify it
-        with AI, adapt the experience, feed the outcome back into the next
-        decision. brainmode runs that loop at the interface layer, happy trails
-        at the environment layer, and the phantom prd asks what we owe users
-        when we run it at scale.
+        i’m a senior technical account manager at OpenLoop Health. i get to see both
+        sides of a launch. can a new client set things up on their own? can their
+        customers actually get through intake and checkout?
       </p>
       <p className="mt-3">
-        i&apos;m a senior product engineer with a psychology degree, a ux/ui
-        certification, and a habit of connecting them. at soci i lead
-        company-wide ai training and ship internal ai products; outside work i
-        build cognitive-state-aware products end to end - research → design
-        system → api contract → shipped code. the throughline: i think in loops
-        and second-order effects. if a design decision doesn&apos;t account for
-        what it teaches the user to do next, it isn&apos;t finished.
+        before that, i built AI tools at SOCi and helped 20 teammates get comfortable
+        using AI responsibly. my psychology degree and UX training still shape
+        the first question i ask when i build something. what’s the person on the
+        other side of the screen thinking right now?
       </p>
       <p className="mt-3">
-        double-click <strong>work.explorer</strong> to see the case studies, or{" "}
-        <button
-          onClick={onOpenWork}
-          className="xp-link"
-          style={{
-            background: "none",
-            border: "none",
-            padding: 0,
-            cursor: "pointer",
-            color: "#0a3cc4",
-            textDecoration: "underline",
-          }}
-        >
-          click here
-        </button>
-        . the desktop is yours! poke around the icons, play{" "}
-        <em>Spill the Beans</em>, run something through the <em>Brain Lab</em>.
-        i'm grateful you showed up here, and i hope you have fun &lt;3333
+        <button className="xp-btn" onClick={onOpenWork}>🔎 try both sides of my store demo</button>
+      </p>
+      <p className="mt-3">
+        this desktop is a love letter to the internet i grew up with.
+        poke around <strong>work.explorer</strong>, play <em>Spill the Beans</em>,
+        or try the <em>Brain Lab</em>. have fun &lt;3333
       </p>
     </div>
   );

@@ -1,12 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { guideReply } from "@/lib/portfolioGuide";
 import { playMessage, playSent } from "@/lib/aimSounds";
 
 type Msg = { role: "user" | "assistant"; content: string; ts: number };
 
 const APP_LABEL: Record<string, string> = {
   work: "work.explorer",
+  happytrails: "Happy Trails AI",
+  brainmode: "BrainMode",
+  abrc: "Anti Brain Rot Club",
+  phantomprd: "The Phantom PRD",
+  governance: "AI Governance Framework",
+  systemmap: "System Map",
+  growth: "setup and checkout demo",
   soci: "SOCi Highlights",
   brainlab: "Brain Lab",
   spill: "Spill the Beans",
@@ -17,7 +25,10 @@ const APP_LABEL: Record<string, string> = {
 };
 
 const STARTERS = [
-  "what was mariah's last role?",
+  "what does mariah do at OpenLoop?",
+  "show me the setup and checkout demo",
+  "what has she tested with real users?",
+  "how did she help teams adopt AI?",
   "tell me about Happy Trails AI",
   "what's her github?",
   "show me her resume",
@@ -39,7 +50,7 @@ export default function AIMChat({ onOpenApp }: Props) {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [mode, setMode] = useState("portfolio chat");
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,7 +64,6 @@ export default function AIMChat({ onOpenApp }: Props) {
     const text = (textOverride ?? input).trim();
     if (!text || loading) return;
     setInput("");
-    setError(null);
     const next: Msg[] = [
       ...messages,
       { role: "user", content: text, ts: Date.now() },
@@ -61,26 +71,31 @@ export default function AIMChat({ onOpenApp }: Props) {
     setMessages(next);
     playSent();
     setLoading(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 18000);
+    let answer: string;
     try {
       const r = await fetch("/api/aim-chat", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: next.map((m) => ({ role: m.role, content: m.content })),
+          messages: next.slice(1).map((m) => ({ role: m.role, content: m.content })),
         }),
       });
       const data = await r.json();
-      if (!r.ok) throw new Error(data.error || "request failed");
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: data.text, ts: Date.now() },
-      ]);
-      playMessage();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "unknown error");
+      if (!r.ok || typeof data.text !== "string" || !data.text.trim()) throw new Error();
+      answer = data.text;
+      setMode(data.mode === "guide" ? "built-in guide" : "Claude");
+    } catch {
+      answer = guideReply(text);
+      setMode("built-in guide");
     } finally {
+      clearTimeout(timeout);
       setLoading(false);
     }
+    setMessages(prev => [...prev, { role: "assistant", content: answer, ts: Date.now() }]);
+    playMessage();
   }
 
   return (
@@ -97,12 +112,12 @@ export default function AIMChat({ onOpenApp }: Props) {
           <span style={{ fontSize: 14 }}>🏃</span>
           <strong>IM with mariahtheoptimist</strong>
         </div>
-        <span className="text-[10px] italic">🟢 online</span>
+        <span className="text-[10px] italic">{mode}</span>
       </div>
 
       {/* Chat history */}
       <div
-        ref={scrollRef}
+        role="log" aria-label="Chat messages" ref={scrollRef}
         className="aim-chat-log flex-1 overflow-auto p-3 space-y-2"
         style={{ background: "#fffef5", lineHeight: 1.4 }}
       >
@@ -112,11 +127,6 @@ export default function AIMChat({ onOpenApp }: Props) {
         {loading && (
           <div className="text-[11px] italic text-[#888] pl-2">
             mariahtheoptimist is typing<span className="dots">...</span>
-          </div>
-        )}
-        {error && (
-          <div className="text-[11px] text-[#a44] p-2 border border-[#a44] bg-[#fff0f0]">
-            ⚠️ {error}
           </div>
         )}
       </div>
@@ -151,6 +161,8 @@ export default function AIMChat({ onOpenApp }: Props) {
       >
         <textarea
           rows={2}
+          maxLength={2000}
+          aria-label="Ask about Mariah"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
@@ -225,9 +237,10 @@ function Bubble({
   onOpenApp: (id: string) => void;
 }) {
   // Extract [open:foo] tokens into clickable buttons
-  const openMatches = Array.from(
-    msg.content.matchAll(/\[open:([a-z]+)\]/gi),
-  ).map((m) => m[1]);
+  const openMatches = msg.role === "user" ? [] : Array.from(new Set(
+    Array.from(msg.content.matchAll(/\[open:([a-z]+)\]/gi), m => m[1].toLowerCase())
+      .filter(id => Object.prototype.hasOwnProperty.call(APP_LABEL, id))
+  ));
   const cleaned = msg.content.replace(/\[open:[a-z]+\]/gi, "").trim();
   const isMe = msg.role === "user";
   const name = isMe ? "you" : "mariahtheoptimist";

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { guideReply } from "@/lib/portfolioGuide";
 import { FULL_CONTEXT, APP_INDEX } from "@/lib/aimContext";
 import { askClaudeText, requireKey } from "@/lib/claude";
 import { guardRoute } from "@/lib/ratelimit";
@@ -35,13 +36,25 @@ User: give me the link to mariah's happy trails project
 You:
 yes!! Happy Trails AI is her AI Engineer piece - a trail recommendation engine built on Attention Restoration Theory (ART).
 it ranks hikes by your cognitive + nervous system state, not just fitness level.
-[open:work]
+[open:happytrails]
 
-User: tell me about her 55% number
+User: what has she tested with real users?
 You:
-she found the systemic gaps everyone else missed in soci's behavioral data - user interaction signals, api event logs, support trends.
-her analysis informed the fixes that cut resolution time 55%, and leadership reprioritized the roadmap based on it.
-basically: the finding was hers, and it moved the roadmap.
+at SOCi she built an API call builder and tested a dropdown first, then tiles with the support team.
+the tiles got better feedback and about 13 teammates used that version :)
+[open:soci]
+
+User: has she worked on conversion?
+You:
+yep! she used PostHog to see where people left intake, checked abandoned-cart reminders and helped a team complete checkout after spotting a missed card confirmation.
+try the store demo for what she’d test next :)
+[open:growth]
+
+User: what has she built for onboarding?
+You:
+at OpenLoop she built a searchable prototype to help clients find setup answers.
+you can try a fictional store example in the Product Growth tab to see what she’d test next :)
+[open:growth]
 
 User: what's her github?
 You:
@@ -68,13 +81,11 @@ export async function POST(req: Request) {
     if (!Array.isArray(messages)) {
       return NextResponse.json({ error: "messages array required" }, { status: 400 });
     }
-    const keyErr = requireKey();
-    if (keyErr) return keyErr;
 
     const history = messages
       .filter(
         (m: { role: string; content: string }) =>
-          (m.role === "user" || m.role === "assistant") &&
+          m && (m.role === "user" || m.role === "assistant") &&
           typeof m.content === "string" &&
           m.content.trim().length > 0,
       )
@@ -87,14 +98,21 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "no valid messages" }, { status: 400 });
     }
 
-    const text = await askClaudeText({
-      system: SYSTEM,
-      messages: history,
-    });
-
-    return NextResponse.json({ text });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "unknown";
-    return NextResponse.json({ error: message }, { status: 500 });
+    const last = history[history.length - 1];
+    if (last.role !== "user") {
+      return NextResponse.json({ error: "user message required" }, { status: 400 });
+    }
+    if (!requireKey()) {
+      try {
+        const text = await askClaudeText({ system: SYSTEM, messages: history });
+        if (text.trim()) return NextResponse.json({ text, mode: "claude" });
+      } catch {
+        // Never expose provider errors or request contents to visitors.
+        console.warn("AIM provider unavailable, serving portfolio guide.");
+      }
+    }
+    return NextResponse.json({ text: guideReply(last.content), mode: "guide" });
+  } catch {
+    return NextResponse.json({ error: "Chat request unavailable" }, { status: 500 });
   }
 }

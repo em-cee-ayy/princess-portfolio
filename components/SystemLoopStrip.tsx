@@ -56,7 +56,7 @@ export default function SystemLoopStrip({
       aria-label="the system behind this project"
       style={{ ["--sys-accent" as string]: cfg.accent }}
     >
-      <p className="sys-loop-kicker">every project here runs the same loop</p>
+      <p className="sys-loop-kicker">how my four independent projects connect</p>
       <ol className="sys-track">
         {STEPS.map((s) => (
           <li

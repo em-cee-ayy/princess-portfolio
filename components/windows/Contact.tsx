@@ -1,5 +1,7 @@
 "use client";
 
+import resume from "@/lib/resume.json";
+
 export default function Contact() {
   return (
     <div className="-m-3">
@@ -50,11 +52,11 @@ export default function Contact() {
             🌐 portfolio -{" "}
             <a
               className="xp-link"
-              href="https://mariah-ca-portfolio.vercel.app/"
+              href={resume.portfolio}
               target="_blank"
               rel="noreferrer"
             >
-              mariah-ca-portfolio.vercel.app
+              {new URL(resume.portfolio).hostname}
             </a>
           </li>
           <li>
@@ -83,6 +85,7 @@ export default function Contact() {
         <div className="mt-4 p-3 bg-[#fff8e1] border border-[#e0c878]">
           <strong>currently open to:</strong>
           <ul className="list-disc pl-5 mt-1">
+            <li>product growth roles focused on onboarding, activation + conversion</li>
             <li>AI-native product manager / technical PM roles</li>
             <li>conversations with AI PM leaders / CPOs (i learn fast)</li>
             <li>speaking + advising on responsible AI + neuro-design</li>

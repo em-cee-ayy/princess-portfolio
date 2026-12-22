@@ -1,0 +1,71 @@
+{
+  "headline": "Product-led growth / Client activation / Conversion optimization",
+  "summary": "Senior Technical Account Manager and former product engineer. I use client feedback, funnel data and usability tests to simplify client setup and identify where customers leave intake or checkout.",
+  "experience": [
+    {
+      "company": "OpenLoop Health",
+      "title": "Senior Technical Account Manager",
+      "dates": "Sep 2026 – Present",
+      "bullets": [
+        "Manage client integrations and troubleshoot API requests, webhook delivery and data mapping. Explain next steps to clients in plain language and give engineers reproducible examples.",
+        "Built a searchable onboarding prototype so clients could find setup answers independently. Proposed AI-drafted updates with human review. Product Growth shared it with leadership.",
+        "Segmented intake sessions in PostHog by device and geography. Identified a drop between qualification and plan selection that informed recommendations on how to present the offer.",
+        "Traced incomplete purchases to plan selection. Checked abandoned-cart triggers, reminder timing and whether purchases stopped follow-up.",
+        "Reproduced a checkout issue on two paths. Identified a missed saved-card confirmation and wrote guidance that helped the sales team complete a purchase.",
+        "Worked with an integration partner on a single questionnaire for two programs. Verified both submissions reached the same account in staging."
+      ]
+    },
+    {
+      "company": "SOCi",
+      "title": "Senior Product Engineer",
+      "dates": "2022 – Aug 2026",
+      "bullets": [
+        "Built an API call generator for support. Tested a dropdown, then clickable tiles, and compared usability feedback. The team preferred tiles and about 13 teammates used that version.",
+        "Owned AI adoption for Tier 1 support and onboarded 20 teammates. Co-led company-wide AI training with the CTO and VP of Security, adapting workshops to each team’s daily work.",
+        "Built SOCi Sage, an AI assistant teammates used daily to troubleshoot and resolve Zendesk tickets. The tool inspired a follow-on bot built by the engineering team.",
+        "Built the Smart Account Health Scanner for Customer Success managers to organize open issues, draft follow-ups and lead account reviews.",
+        "Combined SQL queries, FullStory session replays and API logs to distinguish usability gaps from bugs and help Product and Engineering prioritize recurring issues."
+      ]
+    },
+    {
+      "company": "eLocal",
+      "title": "Account Manager",
+      "dates": "2021 – 2022",
+      "bullets": [
+        "Analyzed client performance data to guide retention efforts."
+      ]
+    },
+    {
+      "company": "Charity Footprints",
+      "title": "Customer Success Manager",
+      "dates": "2020 – 2021",
+      "bullets": [
+        "Managed 100+ accounts and led onboarding demos to help clients adopt the platform."
+      ]
+    }
+  ],
+  "skills": [
+    [
+      "Growth and analytics",
+      "Funnel analysis, lifecycle messaging, A/B test design, PostHog, FullStory, SQL"
+    ],
+    [
+      "Engineering and AI",
+      "JavaScript, HTML/CSS, React, Python, APIs, Claude, AI agents and workflows"
+    ],
+    [
+      "Design and communication",
+      "Figma, interactive prototypes, knowledge bases, technical writing, training"
+    ]
+  ],
+  "education": [
+    "M.S. Digital Marketing, Southern New Hampshire University, expected 2028",
+    "UX/UI Design Certification, Florida Atlantic University, 2022",
+    "B.S. Psychology, Western Connecticut State University, 2017"
+  ],
+  "project": {
+    "title": "Store setup and checkout",
+    "body": "Built an interactive demo with two proposed A/B tests of inline help. Measures include seven-day setup completion, checkout conversion, setup rework and payment errors."
+  },
+  "portfolio": "https://mariah-ca-portfolio.vercel.app/"
+}

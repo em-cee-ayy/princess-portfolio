@@ -9,10 +9,10 @@ export type TriviaQ = {
 export const trivia: TriviaQ[] = [
   {
     q: "What's Mariah's professional 'origin story' undergrad in?",
-    options: ["Computer Science", "Marketing", "Psychology / Neuroscience", "Design"],
+    options: ["Computer Science", "Marketing", "Psychology", "Design"],
     answer: 2,
     reveal:
-      "Psych/neuro 🧠 - which is the through-line of literally every portfolio piece.",
+      "Psychology 🧠 - which is the through-line of literally every portfolio piece.",
   },
   {
     q: "What's the personal brand Mariah is building?",
@@ -42,10 +42,9 @@ export const trivia: TriviaQ[] = [
   },
   {
     q: "What company does Mariah currently work at?",
-    options: ["Anthropic", "SOCi", "Notion", "Pinterest"],
+    options: ["Anthropic", "OpenLoop Health", "SOCi", "Pinterest"],
     answer: 1,
-    reveal:
-      "SOCi - Sr. Product Engineer. Also designs + leads SOCi's company-wide AI training program alongside VPs + CTO, and shipped SOCi Sage (internal Slack-native AI assistant).",
+    reveal: "OpenLoop Health! She’s a Senior Technical Account Manager, working on client setup, intake and checkout.",
   },
   {
     q: "Which product does the Phantom PRD target?",

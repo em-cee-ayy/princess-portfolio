@@ -59,6 +59,15 @@ body {
   cursor: default;
 }
 
+/* Keep the hand closed when a drag crosses a link, control or another window. */
+body.xp-dragging,
+body.xp-dragging * {
+  cursor: grabbing !important;
+}
+body.xp-dragging iframe {
+  pointer-events: none;
+}
+
 /* Bliss-inspired sky + hill backdrop */
 .bliss-bg {
   position: fixed;
@@ -702,4 +711,35 @@ a.xp-link:hover {
 }
 .mobile-icon-grid .desktop-icon {
   cursor: pointer;
+}
+
+/* Keep the type scale shared with Product Growth. Use each project's System Map color. */
+.study-intro {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  background: linear-gradient(104deg, color-mix(in srgb, var(--project) 6%, white), color-mix(in srgb, var(--project) 21%, white));
+  border-left: 4px solid var(--project);
+}
+.study-art { order: 1; width: 17%; max-width: 112px; flex-shrink: 0; }
+.independent-study h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.independent-study h3::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--project);
+}
+.independent-study li::marker { color: color-mix(in srgb, var(--project) 72%, black); }
+.independent-study .study-tag {
+  background: color-mix(in srgb, var(--project) 11%, white);
+  border-color: color-mix(in srgb, var(--project) 57%, #888);
+}
+@media (max-width: 560px) {
+  .study-intro { display: block; padding: 10px; }
+  .study-art { float: right; width: 65px; margin: 2px 0 5px 8px; }
 }
